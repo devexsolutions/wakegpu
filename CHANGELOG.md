@@ -1,5 +1,10 @@
 # 更新日志
 
+## v1.22.5
+
+- **Tolerancia de red en asignación de GPUs (L4 / A100)**: Ampliado el tiempo de espera de cabeceras HTTP (`ResponseHeaderTimeout`) de 60 segundos a 3 minutos para permitir que Google Colab termine el aprovisionamiento de máquinas virtuales bajo demanda sin cortes prematuros de conexión (`http2: timeout awaiting response headers`).
+- **Diagnóstico mejorado en Colab**: Mensajes de error en español más claros y descriptivos si la asignación de GPU supera el tiempo de espera o si la cuenta no cuenta con Compute Units suficientes.
+
 ## v1.22.4
 
 - **Modelo Freemium reactivado**: Plan Free (0 € de por vida) para arranques de GPU, generación individual de imágenes/vídeo y flujos ComfyUI.

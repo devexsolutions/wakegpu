@@ -62,7 +62,7 @@ var transport = &http.Transport{
 	MaxIdleConns:          20,
 	IdleConnTimeout:       60 * time.Second,
 	TLSHandshakeTimeout:   15 * time.Second,
-	ResponseHeaderTimeout: 60 * time.Second,
+	ResponseHeaderTimeout: 3 * time.Minute,
 }
 
 func init() {

@@ -87,6 +87,9 @@ func colabDo(ctx context.Context, method, rawURL string, headers map[string]stri
 	}
 	resp, err := colabHTTP.Do(req)
 	if err != nil {
+		if strings.Contains(err.Error(), "timeout awaiting response headers") {
+			return errors.New("Tiempo de espera agotado esperando a Google Colab. La asignación de GPU (L4/A100) tardó más de lo esperado; comprueba si tu cuenta tiene saldo de Compute Units suficiente o si Colab tiene disponibilidad en este momento.")
+		}
 		return fmt.Errorf("Error de conexión con Colab: %w", err)
 	}
 	defer resp.Body.Close()
